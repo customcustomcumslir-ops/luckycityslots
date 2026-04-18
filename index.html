@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f0f0f0; }
+        .clock { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .time-zone { padding: 20px; background: white; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .time { font-size: 2em; }
+    </style>
+</head>
+<body>
+    <div class="clock">
+        <div class="time-zone">
+            <h2>UTC</h2>
+            <div class="time" id="time-utc"></div>
+        </div>
+        <div class="time-zone">
+            <h2>EST (UTC-5)</h2>
+            <div class="time" id="time-est"></div>
+        </div>
+        <div class="time-zone">
+            <h2>PST (UTC-8)</h2>
+            <div class="time" id="time-pst"></div>
+        </div>
+        <div class="time-zone">
+            <h2>CET (UTC+1)</h2>
+            <div class="time" id="time-cet"></div>
+        </div>
+        <div class="time-zone">
+            <h2>IST (UTC+5:30)</h2>
+            <div class="time" id="time-ist"></div>
+        </div>
+        <div class="time-zone">
+            <h2>AEST (UTC+10)</h2>
+            <div class="time" id="time-aest"></div>
+        </div>
+    </div>
+    <script>
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('time-utc').innerText = now.toUTCString().slice(17, 25);
+            document.getElementById('time-est').innerText = new Date(now.getTime() - 5 * 60 * 60 * 1000).toLocaleTimeString('en-US');
+            document.getElementById('time-pst').innerText = new Date(now.getTime() - 8 * 60 * 60 * 1000).toLocaleTimeString('en-US');
+            document.getElementById('time-cet').innerText = new Date(now.getTime() + 1 * 60 * 60 * 1000).toLocaleTimeString('en-US');
+            document.getElementById('time-ist').innerText = new Date(now.getTime() + 5.5 * 60 * 60 * 1000).toLocaleTimeString('en-IN');
+            document.getElementById('time-aest').innerText = new Date(now.getTime() + 10 * 60 * 60 * 1000).toLocaleTimeString('en-AU');
+        }
+        setInterval(updateTime, 1000);
+        updateTime(); // initial call
+    </script>
+</body>
+</html>
